@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "Payment",
+  "namespace": "com.javanibble.payments",
+  "doc": "A payment that uses the shared Money type from money.avsc.",
+  "fields": [
+    {"name": "paymentId", "type": "string"},
+    {"name": "amount", "type": "com.javanibble.common.Money"},
+    {"name": "fee", "type": ["null", "com.javanibble.common.Money"], "default": null}
+  ]
+}

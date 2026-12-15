@@ -1,0 +1,22 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.javanibble.payments",
+  "aliases": ["PaymentNotification"],
+  "doc": "Version 2 with more documentation, an alias and a default: nothing that changes the bytes.",
+  "fields": [
+    {"name": "eventId", "type": "string", "doc": "Unique for every event, so consumers can drop duplicates."},
+    {"name": "paymentId", "type": "string", "aliases": ["paymentReference"]},
+    {"name": "type", "type": {
+      "type": "enum",
+      "name": "PaymentEventType",
+      "doc": "What happened.",
+      "symbols": ["UNKNOWN", "INITIATED", "AUTHORISED", "SETTLED", "REJECTED"],
+      "default": "UNKNOWN"
+    }},
+    {"name": "amountInCents", "type": "long"},
+    {"name": "currency", "type": "string", "default": "EUR"},
+    {"name": "occurredAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "reason", "type": ["null", "string"], "default": null, "doc": "Why the payment was rejected."}
+  ]
+}

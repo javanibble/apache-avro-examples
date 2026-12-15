@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Money",
+  "namespace": "com.javanibble.common",
+  "doc": "An amount in the smallest unit of a currency. Shared by every payment schema.",
+  "fields": [
+    {"name": "amountInMinorUnits", "type": "long"},
+    {"name": "currencyCode", "type": "string", "doc": "ISO 4217 code, such as EUR."}
+  ]
+}

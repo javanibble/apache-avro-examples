@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "ConsentStatusChange",
+  "namespace": "com.javanibble.consent",
+  "doc": "Version 2: adds the EXPIRED status, and lets a third party make the change.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "status", "type": {
+      "type": "enum",
+      "name": "ConsentStatus",
+      "symbols": ["UNKNOWN", "AWAITING_AUTHORISATION", "AUTHORISED", "REJECTED", "REVOKED", "EXPIRED"],
+      "default": "UNKNOWN"
+    }},
+    {"name": "changedBy", "type": [
+      "null",
+      "string",
+      {"type": "record", "name": "ThirdPartyProvider", "fields": [
+        {"name": "tppId", "type": "string"},
+        {"name": "name", "type": "string"}
+      ]}
+    ], "default": null}
+  ]
+}

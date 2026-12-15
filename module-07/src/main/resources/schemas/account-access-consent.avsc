@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "AccountAccessConsent",
+  "namespace": "com.javanibble.consent",
+  "aliases": ["Consent"],
+  "doc": "Renames the record itself. The alias lets it read data written as Consent.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "psuId", "type": "string", "aliases": ["customerId"]},
+    {"name": "scope", "type": "string"},
+    {"name": "maxPayments", "type": "int"},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "channel", "type": "string", "default": "api"}
+  ]
+}

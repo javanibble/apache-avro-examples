@@ -1,0 +1,27 @@
+/*
+ * Avro IDL for the status report a bank sends back for a payment initiation.
+ * Compiled at build time by the avro-maven-plugin's idl goal, and parsed at
+ * runtime by IdlReader in Section 4.4.
+ */
+namespace com.javanibble.payments.initiation;
+
+// The main schema of this file. It must be declared before any import.
+schema PaymentStatusReport;
+
+// Reuses PaymentInitiation, Creditor, Currency and Priority from the JSON schema.
+import schema "payment-initiation.avsc";
+
+/** Where a payment initiation is in its life cycle. */
+enum PaymentStatus {
+  RECEIVED, ACCEPTED, REJECTED, SETTLED
+} = RECEIVED;
+
+/** The status a bank reports back for one payment initiation. */
+record PaymentStatusReport {
+  string reportId;
+  PaymentInitiation payment;
+  PaymentStatus status = "RECEIVED";
+  /** An ISO 20022 reason code, such as AC04 for a closed account. Only set when rejected. */
+  string? reasonCode = null;
+  array<string> warnings = [];
+}

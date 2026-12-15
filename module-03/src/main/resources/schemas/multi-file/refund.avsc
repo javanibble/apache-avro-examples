@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "Refund",
+  "namespace": "com.javanibble.payments",
+  "doc": "A refund of a payment. Reuses Money, so it shares one definition with Payment.",
+  "fields": [
+    {"name": "refundId", "type": "string"},
+    {"name": "paymentId", "type": "string"},
+    {"name": "amount", "type": "com.javanibble.common.Money"}
+  ]
+}

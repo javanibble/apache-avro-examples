@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Candidate: removes customerId, which older readers require.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "channel", "type": "string", "default": "api"}
+  ]
+}

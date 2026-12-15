@@ -1,0 +1,35 @@
+{
+  "type": "record",
+  "name": "PaymentInitiation",
+  "namespace": "com.javanibble.payments.initiation",
+  "doc": "A request from a customer to move money from their account to a creditor.",
+  "fields": [
+    {"name": "instructionId", "type": "string", "doc": "Unique per request, so a retried request is not paid twice."},
+    {"name": "debtorIban", "type": "string", "doc": "The account the money leaves."},
+    {
+      "name": "creditor",
+      "type": {
+        "type": "record",
+        "name": "Creditor",
+        "doc": "The party that receives the money.",
+        "fields": [
+          {"name": "name", "type": "string"},
+          {"name": "iban", "type": "string"},
+          {"name": "bic", "type": ["null", "string"], "default": null, "doc": "Only needed outside the SEPA area."}
+        ]
+      }
+    },
+    {"name": "amountInCents", "type": "long"},
+    {
+      "name": "currency",
+      "type": {"type": "enum", "name": "Currency", "symbols": ["EUR", "GBP", "USD"]}
+    },
+    {"name": "requestedExecutionDate", "type": "string", "doc": "ISO 8601 date, such as 2026-12-15. Module 6 replaces this with the date logical type."},
+    {
+      "name": "priority",
+      "type": {"type": "enum", "name": "Priority", "symbols": ["NORMAL", "URGENT"]},
+      "default": "NORMAL"
+    },
+    {"name": "remittanceInformation", "type": ["null", "string"], "default": null, "doc": "Free text for the creditor, such as an invoice number."}
+  ]
+}

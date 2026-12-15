@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.javanibble</groupId>
+	<artifactId>apache-avro-examples</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<name>Project: Apache Avro Examples</name>
+
+	<modules>
+		<module>module-01</module>
+		<module>module-02</module>
+		<module>module-03</module>
+		<module>module-04</module>
+		<module>module-05</module>
+		<module>module-06</module>
+		<module>module-07</module>
+		<module>module-08</module>
+		<module>module-09</module>
+		<module>module-10</module>
+	</modules>
+
+	<properties>
+		<java.version>26</java.version>
+		<maven.compiler.release>${java.version}</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!-- Apache Avro publishes no BOM, so every Avro artifact and the code generation plugin share this version. -->
+		<avro.version>1.12.2</avro.version>
+		<!-- Optional compression codecs (Module 8). These match the versions Avro 1.12.2 is built with. -->
+		<snappy.version>1.1.10.8</snappy.version>
+		<xz.version>1.12</xz.version>
+		<zstd-jni.version>1.5.7-12</zstd-jni.version>
+		<!-- Kafka and Confluent Schema Registry (Module 9). Confluent Platform 8.4 is built on Kafka 4.4. -->
+		<kafka.version>4.4.0</kafka.version>
+		<confluent.version>8.4.1</confluent.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.apache.avro</groupId>
+			<artifactId>avro</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro</artifactId>
+				<version>${avro.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-idl</artifactId>
+				<version>${avro.version}</version>
+			</dependency>
+			<!-- The nodeps jar holds only the tool classes; the default jar bundles copies of its dependencies. -->
+			<dependency>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-tools</artifactId>
+				<classifier>nodeps</classifier>
+				<version>${avro.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.kafka</groupId>
+				<artifactId>kafka-clients</artifactId>
+				<version>${kafka.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.confluent</groupId>
+				<artifactId>kafka-avro-serializer</artifactId>
+				<version>${confluent.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.xerial.snappy</groupId>
+				<artifactId>snappy-java</artifactId>
+				<version>${snappy.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.tukaani</groupId>
+				<artifactId>xz</artifactId>
+				<version>${xz.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.github.luben</groupId>
+				<artifactId>zstd-jni</artifactId>
+				<version>${zstd-jni.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.junit</groupId>
+				<artifactId>junit-bom</artifactId>
+				<version>6.1.3</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.15.0</version>
+					<configuration>
+						<release>${java.version}</release>
+						<!-- Keeps parameter names in the bytecode, which the Reflect API and parameterized test names both read. -->
+						<parameters>true</parameters>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.5.5</version>
+					<configuration>
+						<systemPropertyVariables>
+							<!-- Avro 1.12.2 refuses to load your own classes while decoding unless their package is trusted.
+							     Without this, reading into generated or reflected classes throws a SecurityException.
+							     Section 4.2 introduces the setting and Section 10.1 explains it in full. -->
+							<org.apache.avro.SERIALIZABLE_PACKAGES>com.javanibble</org.apache.avro.SERIALIZABLE_PACKAGES>
+						</systemPropertyVariables>
+					</configuration>
+				</plugin>
+				<!-- Generates Java classes from the schemas in src/main/avro. Modules 4, 6, 9 and 10 add this plugin to their own <build>. -->
+				<plugin>
+					<groupId>org.apache.avro</groupId>
+					<artifactId>avro-maven-plugin</artifactId>
+					<version>${avro.version}</version>
+					<configuration>
+						<sourceDirectory>${project.basedir}/src/main/avro</sourceDirectory>
+						<outputDirectory>${project.build.directory}/generated-sources/avro</outputDirectory>
+					</configuration>
+					<executions>
+						<execution>
+							<id>generate-avro-sources</id>
+							<phase>generate-sources</phase>
+							<goals>
+								<goal>schema</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+</project>

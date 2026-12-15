@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "ConsentStatusChange",
+  "namespace": "com.javanibble.consent",
+  "doc": "Version 1, done well: the enum has an UNKNOWN symbol and uses it as its default.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "status", "type": {
+      "type": "enum",
+      "name": "ConsentStatus",
+      "symbols": ["UNKNOWN", "AWAITING_AUTHORISATION", "AUTHORISED", "REJECTED", "REVOKED"],
+      "default": "UNKNOWN"
+    }},
+    {"name": "changedBy", "type": ["null", "string"], "default": null}
+  ]
+}

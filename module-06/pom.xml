@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>apache-avro-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-06</artifactId>
+	<name>Module 6: Logical Types</name>
+
+	<build>
+		<plugins>
+			<!-- The plugin must load the custom IBAN logical type and conversion while it generates code,
+			     so they have to be compiled before generate-sources. This extra execution compiles just
+			     those classes in the initialize phase; the normal compile later compiles everything.
+			     In a real project they would live in their own library, added as a plugin dependency. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>compile-custom-logical-types</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<includes>
+								<include>com/javanibble/transactions/Iban.java</include>
+								<include>com/javanibble/module_06/section_05/*.java</include>
+							</includes>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- Compiles src/main/avro/account-transaction.avsc (Section 6.6). -->
+			<plugin>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-maven-plugin</artifactId>
+				<configuration>
+					<stringType>String</stringType>
+					<!-- decimal fields become BigDecimal instead of ByteBuffer. -->
+					<enableDecimalLogicalType>true</enableDecimalLogicalType>
+					<!-- Teaches the compiler the "iban" logical type, and to use the Iban class for it. -->
+					<customLogicalTypeFactories>
+						<customLogicalTypeFactory>com.javanibble.module_06.section_05.IbanLogicalTypeFactory</customLogicalTypeFactory>
+					</customLogicalTypeFactories>
+					<customConversions>
+						<customConversion>com.javanibble.module_06.section_05.IbanConversion</customConversion>
+					</customConversions>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

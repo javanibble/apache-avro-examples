@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Version 4: renames customerId to psuId, the payment services user, and keeps the old name as an alias.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "psuId", "type": "string", "aliases": ["customerId"]},
+    {"name": "scope", "type": "string"},
+    {"name": "maxPayments", "type": "int"},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "channel", "type": "string", "default": "api"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Candidate: drops the channel's default. It can read version 2 data, but not version 1 data.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "channel", "type": "string"}
+  ]
+}

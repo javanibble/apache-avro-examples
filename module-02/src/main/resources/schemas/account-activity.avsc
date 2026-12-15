@@ -1,0 +1,24 @@
+{
+  "type": "record",
+  "name": "AccountActivity",
+  "namespace": "com.javanibble.accounts",
+  "doc": "Recent activity and limits for an account.",
+  "fields": [
+    {"name": "accountNumber", "type": "string"},
+    {
+      "name": "recentAmountsInCents",
+      "type": {"type": "array", "items": "long"},
+      "doc": "The latest transaction amounts, oldest first."
+    },
+    {
+      "name": "dailyLimitsInCents",
+      "type": {"type": "map", "values": "long"},
+      "doc": "Daily limit per channel, such as atm or online. Map keys are always strings."
+    },
+    {
+      "name": "attributes",
+      "type": {"type": "map", "values": ["string", "long", "boolean"]},
+      "doc": "Free-form attributes. A union as the value type lets one map hold mixed types."
+    }
+  ]
+}

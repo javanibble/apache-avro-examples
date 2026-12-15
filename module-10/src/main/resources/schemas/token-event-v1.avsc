@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "TokenEvent",
+  "namespace": "com.javanibble.tokens",
+  "doc": "Version 1, without the IP address and attributes. Files written with it are still kept.",
+  "fields": [
+    {"name": "eventId", "type": "string"},
+    {"name": "clientId", "type": "string"},
+    {"name": "subject", "type": "string", "sensitive": true},
+    {"name": "action", "type": {"type": "enum", "name": "TokenAction", "symbols": ["UNKNOWN", "ISSUED", "REFRESHED", "REVOKED"], "default": "UNKNOWN"}},
+    {"name": "tokenType", "type": {"type": "enum", "name": "TokenType", "symbols": ["ACCESS", "REFRESH"]}},
+    {"name": "scopes", "type": {"type": "array", "items": "string"}},
+    {"name": "accessToken", "type": "string", "sensitive": true},
+    {"name": "issuedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

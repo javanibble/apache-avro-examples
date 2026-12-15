@@ -1,0 +1,32 @@
+{
+  "type": "record",
+  "name": "Account",
+  "namespace": "com.javanibble.accounts",
+  "doc": "An account and the person who holds it. The holder and the address are records nested inside it.",
+  "fields": [
+    {"name": "accountNumber", "type": "string"},
+    {
+      "name": "holder",
+      "type": {
+        "type": "record",
+        "name": "AccountHolder",
+        "fields": [
+          {"name": "fullName", "type": "string"},
+          {
+            "name": "address",
+            "type": {
+              "type": "record",
+              "name": "Address",
+              "fields": [
+                {"name": "street", "type": "string"},
+                {"name": "city", "type": "string"},
+                {"name": "postalCode", "type": "string"},
+                {"name": "countryCode", "type": "string", "doc": "ISO 3166-1 alpha-2 code, such as NL."}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

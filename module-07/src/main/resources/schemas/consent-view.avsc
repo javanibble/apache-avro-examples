@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "A reader's view of a consent: two fields, in a different order from version 1.",
+  "fields": [
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "consentId", "type": "string"}
+  ]
+}

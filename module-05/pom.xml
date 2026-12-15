@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>apache-avro-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-05</artifactId>
+	<name>Module 5: Reflection</name>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<!-- Reflection records a collection field's Java type in the schema, as "java-class": "java.util.List",
+						     and the reader must load that class. java.util is not trusted by default, so this module trusts
+						     java.util.List on top of the com.javanibble package that the parent POM trusts. Section 5.1 shows
+						     the SecurityException without it, and Section 10.1 explains why. -->
+						<org.apache.avro.SERIALIZABLE_CLASSES>java.util.List</org.apache.avro.SERIALIZABLE_CLASSES>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "A mistake: renames customerId to psuId without an alias.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "psuId", "type": "string"},
+    {"name": "scope", "type": "string"},
+    {"name": "maxPayments", "type": "int"},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "channel", "type": "string", "default": "api"}
+  ]
+}

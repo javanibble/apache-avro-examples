@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.javanibble.payments",
+  "doc": "Version 2 with occurredAt in microseconds: same bytes layout, different meaning.",
+  "fields": [
+    {"name": "eventId", "type": "string"},
+    {"name": "paymentId", "type": "string"},
+    {"name": "type", "type": {
+      "type": "enum",
+      "name": "PaymentEventType",
+      "symbols": ["UNKNOWN", "INITIATED", "AUTHORISED", "SETTLED", "REJECTED"],
+      "default": "UNKNOWN"
+    }},
+    {"name": "amountInCents", "type": "long"},
+    {"name": "currency", "type": "string"},
+    {"name": "occurredAt", "type": {"type": "long", "logicalType": "timestamp-micros"}},
+    {"name": "reason", "type": ["null", "string"], "default": null}
+  ]
+}

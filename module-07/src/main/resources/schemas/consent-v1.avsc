@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Version 1: a customer's permission for a third party to access their accounts.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "scope", "type": "string", "doc": "What the third party may do, such as accounts or payments."},
+    {"name": "maxPayments", "type": "int"},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "note", "type": ["null", "string"], "default": null}
+  ]
+}

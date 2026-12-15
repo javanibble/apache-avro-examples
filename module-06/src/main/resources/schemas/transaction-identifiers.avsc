@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "TransactionIdentifiers",
+  "namespace": "com.javanibble.transactions",
+  "doc": "One transaction identifier stored two ways, and how long a hold lasts.",
+  "fields": [
+    {"name": "idAsString", "type": {"type": "string", "logicalType": "uuid"}},
+    {"name": "idAsFixed", "type": {"type": "fixed", "name": "Uuid16", "size": 16, "logicalType": "uuid"}},
+    {
+      "name": "holdPeriod",
+      "type": {"type": "fixed", "name": "HoldDuration", "size": 12, "logicalType": "duration"},
+      "doc": "Three little-endian unsigned 32-bit numbers: months, days and milliseconds."
+    }
+  ]
+}

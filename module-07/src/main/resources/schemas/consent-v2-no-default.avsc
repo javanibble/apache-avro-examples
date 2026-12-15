@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "A mistake: adds the channel without a default, so it cannot read version 1 data.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "scope", "type": "string"},
+    {"name": "maxPayments", "type": "int"},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "note", "type": ["null", "string"], "default": null},
+    {"name": "channel", "type": "string"}
+  ]
+}

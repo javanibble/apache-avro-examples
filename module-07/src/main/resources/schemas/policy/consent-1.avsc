@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Policy history, version 1.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"}
+  ]
+}

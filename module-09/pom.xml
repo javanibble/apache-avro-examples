@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>apache-avro-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-09</artifactId>
+	<name>Module 9: Messaging and Kafka</name>
+
+	<!-- Confluent's serializer and Schema Registry client are not in Maven Central. -->
+	<repositories>
+		<repository>
+			<id>confluent</id>
+			<name>Confluent</name>
+			<url>https://packages.confluent.io/maven/</url>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<!-- Serializer, Deserializer and MockProducer (Section 9.4). -->
+		<dependency>
+			<groupId>org.apache.kafka</groupId>
+			<artifactId>kafka-clients</artifactId>
+		</dependency>
+		<!-- KafkaAvroSerializer and the mock Schema Registry (Section 9.5). -->
+		<dependency>
+			<groupId>io.confluent</groupId>
+			<artifactId>kafka-avro-serializer</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Confluent's libraries use Guava, which calls sun.misc.Unsafe. JDK 24 and later warn about that
+			     unless memory access through Unsafe is allowed explicitly (Section 9.5). -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<argLine>--sun-misc-unsafe-memory-access=allow</argLine>
+				</configuration>
+			</plugin>
+			<!-- Generates PaymentEvent from src/main/avro/payment-event.avsc. -->
+			<plugin>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-maven-plugin</artifactId>
+				<configuration>
+					<stringType>String</stringType>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

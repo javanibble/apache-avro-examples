@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "AccountTransaction",
+  "namespace": "com.javanibble.transactions",
+  "doc": "A booked transaction on an account. Every field except the description uses a logical type.",
+  "fields": [
+    {"name": "transactionId", "type": {"type": "string", "logicalType": "uuid"}},
+    {"name": "accountIban", "type": {"type": "string", "logicalType": "iban"}},
+    {"name": "counterpartyIban", "type": {"type": "string", "logicalType": "iban"}},
+    {"name": "amount", "type": {"type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2}},
+    {"name": "currency", "type": "string"},
+    {"name": "valueDate", "type": {"type": "int", "logicalType": "date"}},
+    {"name": "bookedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "description", "type": ["null", "string"], "default": null}
+  ]
+}

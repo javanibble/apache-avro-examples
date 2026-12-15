@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "ConsentStatusChange",
+  "namespace": "com.javanibble.consent",
+  "doc": "Version 1: an enum without a default.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "status", "type": {
+      "type": "enum",
+      "name": "ConsentStatus",
+      "symbols": ["AWAITING_AUTHORISATION", "AUTHORISED", "REJECTED", "REVOKED"]
+    }},
+    {"name": "changedBy", "type": ["null", "string"], "default": null, "doc": "The customer who made the change, if one did."}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Policy history, version 2: adds the channel with a default. Fully compatible with version 1.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "channel", "type": "string", "default": "api"}
+  ]
+}

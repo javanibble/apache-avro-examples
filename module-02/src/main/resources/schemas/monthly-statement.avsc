@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "MonthlyStatement",
+  "namespace": "com.javanibble.accounts",
+  "doc": "A monthly account statement and the checksum of its content.",
+  "fields": [
+    {"name": "accountNumber", "type": "string"},
+    {"name": "period", "type": "string", "doc": "The statement month, such as 2026-11."},
+    {"name": "content", "type": "bytes", "doc": "The rendered statement. Its length varies, so it is written with a length prefix."},
+    {
+      "name": "checksum",
+      "type": {"type": "fixed", "name": "Sha256", "size": 32, "doc": "A SHA-256 digest is always 32 bytes, so no length is written."}
+    }
+  ]
+}

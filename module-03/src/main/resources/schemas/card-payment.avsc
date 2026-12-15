@@ -1,0 +1,35 @@
+{
+  "type": "record",
+  "name": "CardPayment",
+  "namespace": "com.javanibble.payments",
+  "doc": "A card payment authorised at a merchant.",
+  "fields": [
+    {"name": "paymentId", "type": "string"},
+    {"name": "cardToken", "type": "string", "doc": "A token that stands in for the card number, which is never stored."},
+    {"name": "amountInCents", "type": "long"},
+    {
+      "name": "currency",
+      "type": {"type": "enum", "name": "Currency", "symbols": ["EUR", "GBP", "USD"]}
+    },
+    {
+      "name": "merchant",
+      "type": {
+        "type": "record",
+        "name": "Merchant",
+        "fields": [
+          {"name": "merchantId", "type": "string"},
+          {"name": "name", "type": "string"},
+          {"name": "categoryCode", "type": "int", "doc": "ISO 18245 merchant category code, such as 5411 for supermarkets."}
+        ]
+      }
+    },
+    {
+      "name": "channel",
+      "type": {"type": "enum", "name": "Channel", "symbols": ["CHIP", "CONTACTLESS", "ONLINE"]},
+      "default": "CHIP"
+    },
+    {"name": "installments", "type": "int", "default": 1},
+    {"name": "threeDSecure", "type": "boolean", "default": false},
+    {"name": "reference", "type": ["null", "string"], "default": null}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "ValueDatedEntry",
+  "namespace": "com.javanibble.transactions",
+  "doc": "A transaction and the date its money counts for interest.",
+  "fields": [
+    {"name": "transactionId", "type": "string"},
+    {"name": "valueDate", "type": {"type": "int", "logicalType": "date"}, "doc": "Days since 1970-01-01."}
+  ]
+}

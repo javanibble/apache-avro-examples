@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "TokenEvent",
+  "namespace": "com.javanibble.tokens",
+  "doc": "Version 2: an OAuth 2.0 authorization server issued, refreshed or revoked a token. Adds the IP address and free-form attributes.",
+  "fields": [
+    {"name": "eventId", "type": "string"},
+    {"name": "clientId", "type": "string", "doc": "The application the token was issued to."},
+    {"name": "subject", "type": "string", "sensitive": true, "doc": "The user the token acts for: personal data."},
+    {"name": "action", "type": {"type": "enum", "name": "TokenAction", "symbols": ["UNKNOWN", "ISSUED", "REFRESHED", "REVOKED"], "default": "UNKNOWN"}},
+    {"name": "tokenType", "type": {"type": "enum", "name": "TokenType", "symbols": ["ACCESS", "REFRESH"]}},
+    {"name": "scopes", "type": {"type": "array", "items": "string"}},
+    {"name": "accessToken", "type": "string", "sensitive": true, "doc": "A bearer credential: anyone holding it can use it."},
+    {"name": "issuedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "expiresAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "ipAddress", "type": ["null", "string"], "default": null, "sensitive": true},
+    {"name": "attributes", "type": {"type": "map", "values": "string"}, "default": {}}
+  ]
+}

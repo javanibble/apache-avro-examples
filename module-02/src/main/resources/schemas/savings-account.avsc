@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "SavingsAccount",
+  "namespace": "com.javanibble.accounts",
+  "doc": "A savings account with optional fields.",
+  "fields": [
+    {"name": "accountNumber", "type": "string", "doc": "Required: the type is not a union with null."},
+    {"name": "nickname", "type": ["null", "string"], "default": null, "doc": "Optional, the usual way."},
+    {"name": "closedOnEpochDay", "type": ["null", "int"], "default": null, "doc": "Days since 1970-01-01, or null while the account is open."},
+    {
+      "name": "jointHolder",
+      "type": [
+        "null",
+        {"type": "record", "name": "JointHolder", "fields": [{"name": "fullName", "type": "string"}]}
+      ],
+      "default": null,
+      "doc": "An optional nested record."
+    }
+  ]
+}

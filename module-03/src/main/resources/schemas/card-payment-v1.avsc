@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "CardPayment",
+  "namespace": "com.javanibble.payments",
+  "doc": "The first version of the card payment, before channel, installments, 3-D Secure and reference were added.",
+  "fields": [
+    {"name": "paymentId", "type": "string"},
+    {"name": "cardToken", "type": "string"},
+    {"name": "amountInCents", "type": "long"},
+    {
+      "name": "currency",
+      "type": {"type": "enum", "name": "Currency", "symbols": ["EUR", "GBP", "USD"]}
+    },
+    {
+      "name": "merchant",
+      "type": {
+        "type": "record",
+        "name": "Merchant",
+        "fields": [
+          {"name": "merchantId", "type": "string"},
+          {"name": "name", "type": "string"},
+          {"name": "categoryCode", "type": "int"}
+        ]
+      }
+    }
+  ]
+}

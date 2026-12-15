@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "Booking",
+  "namespace": "com.javanibble.transactions",
+  "doc": "When a transaction happened, recorded at three precisions and once as local time.",
+  "fields": [
+    {"name": "bookedAtMillis", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "bookedAtMicros", "type": {"type": "long", "logicalType": "timestamp-micros"}},
+    {"name": "bookedAtNanos", "type": {"type": "long", "logicalType": "timestamp-nanos"}},
+    {
+      "name": "branchLocalTime",
+      "type": {"type": "long", "logicalType": "local-timestamp-millis"},
+      "doc": "The wall-clock time at the branch, with no time zone."
+    }
+  ]
+}

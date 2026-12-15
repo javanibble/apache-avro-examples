@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "Consent",
+  "namespace": "com.javanibble.consent",
+  "doc": "Candidate: adds a required region without a default. Old readers ignore it; new readers cannot read old data.",
+  "fields": [
+    {"name": "consentId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "channel", "type": "string", "default": "api"},
+    {"name": "region", "type": "string"}
+  ]
+}

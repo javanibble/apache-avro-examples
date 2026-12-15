@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "LedgerEntry",
+  "namespace": "com.javanibble.ledger",
+  "doc": "One posting in a bank's transaction ledger.",
+  "fields": [
+    {"name": "entryId", "type": "long", "doc": "Increases by one for every entry, so tests can check that none is lost or repeated."},
+    {"name": "accountId", "type": "string"},
+    {"name": "amountInCents", "type": "long", "doc": "Positive for credits, negative for debits."},
+    {"name": "currency", "type": "string"},
+    {"name": "description", "type": "string"},
+    {"name": "bookedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

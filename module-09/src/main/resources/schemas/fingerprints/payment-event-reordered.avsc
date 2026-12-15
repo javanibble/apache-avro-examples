@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.javanibble.payments",
+  "doc": "Version 2 with currency before amountInCents: compatible, but the bytes are laid out differently.",
+  "fields": [
+    {"name": "eventId", "type": "string"},
+    {"name": "paymentId", "type": "string"},
+    {"name": "type", "type": {
+      "type": "enum",
+      "name": "PaymentEventType",
+      "symbols": ["UNKNOWN", "INITIATED", "AUTHORISED", "SETTLED", "REJECTED"],
+      "default": "UNKNOWN"
+    }},
+    {"name": "currency", "type": "string"},
+    {"name": "amountInCents", "type": "long"},
+    {"name": "occurredAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "reason", "type": ["null", "string"], "default": null}
+  ]
+}

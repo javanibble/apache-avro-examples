@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Beneficiary",
+  "namespace": "com.javanibble.payments.beneficiary",
+  "doc": "A saved payee that a customer can pay again. Compiled with different generator options from the rest of the module.",
+  "fields": [
+    {"name": "beneficiaryId", "type": "string"},
+    {"name": "name", "type": "string"},
+    {"name": "iban", "type": "string"},
+    {"name": "bic", "type": ["null", "string"], "default": null},
+    {"name": "nickname", "type": ["null", "string"], "default": null},
+    {"name": "verified", "type": "boolean", "default": false, "doc": "Whether the name matched the account holder's name at the creditor's bank."}
+  ]
+}

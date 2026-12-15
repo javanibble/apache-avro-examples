@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "TransactionAmount",
+  "namespace": "com.javanibble.transactions",
+  "doc": "An exact amount of money.",
+  "fields": [
+    {
+      "name": "amount",
+      "type": {"type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2},
+      "doc": "Up to 12 digits, 2 of them after the decimal point: at most 9,999,999,999.99."
+    },
+    {"name": "currency", "type": "string", "doc": "ISO 4217 code, such as EUR."}
+  ]
+}

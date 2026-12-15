@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "AccountStatusChange",
+  "namespace": "com.javanibble.accounts",
+  "doc": "Records that an account moved into a new status.",
+  "fields": [
+    {"name": "accountNumber", "type": "string"},
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "AccountStatus",
+        "doc": "The symbols are written by position, so their order is part of the format.",
+        "symbols": ["PENDING", "ACTIVE", "FROZEN", "CLOSED"]
+      }
+    }
+  ]
+}

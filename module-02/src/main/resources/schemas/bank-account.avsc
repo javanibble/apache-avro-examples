@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "BankAccount",
+  "namespace": "com.javanibble.accounts",
+  "doc": "A bank account, with one field for each of Avro's eight primitive types.",
+  "fields": [
+    {"name": "accountNumber", "type": "string", "doc": "Unicode text, such as NL91ABNA0417164300."},
+    {"name": "overdraftAllowed", "type": "boolean", "doc": "Written as a single byte, 0 or 1."},
+    {"name": "branchCode", "type": "int", "doc": "32-bit signed integer, written as a zig-zag variable-length number."},
+    {"name": "openedAtEpochMillis", "type": "long", "doc": "64-bit signed integer, written like an int."},
+    {"name": "interestRate", "type": "float", "doc": "32-bit IEEE 754 number, always 4 bytes."},
+    {"name": "balance", "type": "double", "doc": "64-bit IEEE 754 number, always 8 bytes. Fine for a demo, never for real money: Module 6 uses decimal."},
+    {"name": "signatureImage", "type": "bytes", "doc": "A sequence of raw bytes, such as a scanned signature."},
+    {"name": "legacyReference", "type": "null", "doc": "A retired field. The null type has one value and is written as zero bytes."}
+  ]
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>apache-avro-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-04</artifactId>
+	<name>Module 4: Code Generation</name>
+
+	<dependencies>
+		<!-- IdlReader parses .avdl files at runtime (Section 4.4). -->
+		<dependency>
+			<groupId>org.apache.avro</groupId>
+			<artifactId>avro-idl</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<!-- Copies the IDL file and the schema it imports to the classpath, so that Section 4.4
+			     can parse at runtime exactly the files the plugin compiled at build time. -->
+			<resource>
+				<directory>src/main/avro</directory>
+				<targetPath>avro</targetPath>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-maven-plugin</artifactId>
+				<executions>
+					<!-- Inherited from the parent POM: the schema goal compiles src/main/avro/*.avsc
+					     with the default options (Sections 4.1 and 4.2). Strings become CharSequence. -->
+
+					<!-- Compiles src/main/avro/*.avdl (Section 4.4). -->
+					<execution>
+						<id>generate-avro-idl-sources</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>idl</goal>
+						</goals>
+					</execution>
+
+					<!-- Compiles src/main/avro-options/*.avsc with different generator options (Section 4.3).
+					     A second execution is the way to use different options for different schemas. -->
+					<execution>
+						<id>generate-avro-sources-with-options</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>schema</goal>
+						</goals>
+						<configuration>
+							<sourceDirectory>${project.basedir}/src/main/avro-options</sourceDirectory>
+							<!-- java.lang.String instead of CharSequence, in fields, getters and builders. -->
+							<stringType>String</stringType>
+							<!-- Records are read-only after construction; use the builder to change them. -->
+							<createSetters>false</createSetters>
+							<!-- Getters of nullable fields return Optional; other getters are unchanged. -->
+							<gettersReturnOptional>true</gettersReturnOptional>
+							<optionalGettersForNullableFieldsOnly>true</optionalGettersForNullableFieldsOnly>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

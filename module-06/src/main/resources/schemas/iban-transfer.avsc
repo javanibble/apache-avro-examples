@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "IbanTransfer",
+  "namespace": "com.javanibble.transactions",
+  "doc": "A transfer between two accounts, identified by IBAN.",
+  "fields": [
+    {"name": "debtorIban", "type": {"type": "string", "logicalType": "iban"}},
+    {"name": "creditorIban", "type": {"type": "string", "logicalType": "iban"}},
+    {"name": "amountInCents", "type": "long"}
+  ]
+}

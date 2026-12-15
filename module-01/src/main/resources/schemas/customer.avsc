@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "Customer",
+  "namespace": "com.javanibble.customers",
+  "doc": "A customer profile held by the bank.",
+  "fields": [
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "The bank's identifier for the customer, such as C-1001."
+    },
+    {
+      "name": "fullName",
+      "type": "string",
+      "doc": "The customer's legal name."
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "doc": "The address used for statements and notifications."
+    },
+    {
+      "name": "preferredName",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "The name the customer likes to be called, if it differs from the legal name."
+    },
+    {
+      "name": "yearOfBirth",
+      "type": "int",
+      "doc": "Four-digit year of birth."
+    },
+    {
+      "name": "marketingConsent",
+      "type": "boolean",
+      "doc": "Whether the customer agreed to receive marketing."
+    }
+  ]
+}

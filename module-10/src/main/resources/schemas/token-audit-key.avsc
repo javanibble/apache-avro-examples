@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "TokenAuditKey",
+  "namespace": "com.javanibble.tokens",
+  "doc": "The sort key of a token audit index: by client, newest first. The event ID is carried along but never compared.",
+  "fields": [
+    {"name": "clientId", "type": "string", "order": "ascending"},
+    {"name": "issuedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}, "order": "descending"},
+    {"name": "eventId", "type": "string", "order": "ignore"}
+  ]
+}

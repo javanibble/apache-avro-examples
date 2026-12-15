@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "AuditEventRecord",
+  "namespace": "com.javanibble.audit",
+  "doc": "The audit event as a schema file. The fields are in alphabetical order, the order reflection gives the AuditEvent class, so that all three data models write the same bytes.",
+  "fields": [
+    {
+      "name": "action",
+      "type": {"type": "enum", "name": "AuditAction", "symbols": ["LOGIN", "LOGOUT", "VIEW_ACCOUNT", "CHANGE_LIMIT"]}
+    },
+    {"name": "actorId", "type": {"type": "string", "avro.java.string": "String"}},
+    {"name": "eventId", "type": {"type": "string", "avro.java.string": "String"}},
+    {"name": "occurredAtEpochMillis", "type": "long"},
+    {"name": "success", "type": "boolean"},
+    {"name": "tags", "type": {"type": "array", "items": {"type": "string", "avro.java.string": "String"}}}
+  ]
+}

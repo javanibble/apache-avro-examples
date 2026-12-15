@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.javanibble</groupId>
+		<artifactId>apache-avro-examples</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>module-10</artifactId>
+	<name>Module 10: Security and Performance</name>
+
+	<build>
+		<plugins>
+			<!-- The decoding limits (Section 10.2). Avro reads them once, when SystemLimitException is loaded,
+			     so they are set for the whole test JVM here. These values are far below Avro's defaults, which
+			     allow strings, byte arrays and collections of about 2 GB, and decompressed blocks of 200 MiB
+			     or a quarter of the heap, whichever is smaller. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<org.apache.avro.limits.string.maxLength>4096</org.apache.avro.limits.string.maxLength>
+						<org.apache.avro.limits.bytes.maxLength>4096</org.apache.avro.limits.bytes.maxLength>
+						<org.apache.avro.limits.collectionItems.maxLength>1000</org.apache.avro.limits.collectionItems.maxLength>
+						<org.apache.avro.limits.decompress.maxLength>1048576</org.apache.avro.limits.decompress.maxLength>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+			<!-- Generates TokenEvent from src/main/avro/token-event.avsc. -->
+			<plugin>
+				<groupId>org.apache.avro</groupId>
+				<artifactId>avro-maven-plugin</artifactId>
+				<configuration>
+					<stringType>String</stringType>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "CurrentAccount",
+  "namespace": "com.javanibble.accounts",
+  "doc": "A current account, which shows how named types are defined once and referred to by name.",
+  "fields": [
+    {"name": "accountNumber", "type": "string"},
+    {
+      "name": "homeBranch",
+      "doc": "Defines Branch. It has no namespace of its own, so it inherits com.javanibble.accounts.",
+      "type": {
+        "type": "record",
+        "name": "Branch",
+        "fields": [
+          {"name": "code", "type": "string"},
+          {"name": "city", "type": "string"}
+        ]
+      }
+    },
+    {"name": "servicingBranch", "type": "Branch", "doc": "Refers to Branch by its short name, which resolves within the same namespace."},
+    {
+      "name": "currency",
+      "doc": "Defines Currency in a different namespace by giving its full name.",
+      "type": {"type": "enum", "name": "com.javanibble.reference.Currency", "symbols": ["EUR", "GBP", "USD"]}
+    },
+    {"name": "overdraftCurrency", "type": "com.javanibble.reference.Currency", "doc": "A type in another namespace must be referred to by its full name."}
+  ]
+}
