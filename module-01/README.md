@@ -2,6 +2,8 @@
 
 **Beginner · Customer profile.** You will define a schema, create a record, and write and read it in each of Avro's basic formats.
 
+Read the guide: [Getting Started With Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-getting-started/)
+
 ## Table of Contents
 
 - [Module 1: Foundations](#module-1-foundations)

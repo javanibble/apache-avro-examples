@@ -2,6 +2,8 @@
 
 **Intermediate · Account transaction.** You will store dates, money and identifiers safely, then define a type of your own.
 
+Read the guide: [Logical Types in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-logical-types/)
+
 ## Table of Contents
 
 - [Module 6: Logical Types](#module-6-logical-types)

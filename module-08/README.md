@@ -2,6 +2,8 @@
 
 **Advanced · Transaction ledger.** You will look inside Avro files, then compress, merge, split and repair them.
 
+Read the guide: [Avro Data Files](https://www.javanibble.com/apache-avro-guides/avro-data-files/)
+
 ## Table of Contents
 
 - [Module 8: Container Files in Depth](#module-8-container-files-in-depth)

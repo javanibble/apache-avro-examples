@@ -2,6 +2,8 @@
 
 **Intermediate · Audit event.** You will serialize existing Java classes and compare Avro's three data models.
 
+Read the guide: [Reflection in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-reflection/)
+
 ## Table of Contents
 
 - [Module 5: Reflection](#module-5-reflection)

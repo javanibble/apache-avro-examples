@@ -2,6 +2,8 @@
 
 **Beginner · Card payment.** You will build schemas in Java and catch bad schemas and bad data early.
 
+Read the guide: [Building and Validating Schemas in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-building-validating/)
+
 ## Table of Contents
 
 - [Module 3: Building and Validating](#module-3-building-and-validating)

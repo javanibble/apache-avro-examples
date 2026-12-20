@@ -2,6 +2,8 @@
 
 **Intermediate · Payment initiation.** You will generate Java classes from schemas and use them instead of generic records.
 
+Read the guide: [Code Generation and IDL in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-code-generation/)
+
 ## Table of Contents
 
 - [Module 4: Code Generation](#module-4-code-generation)

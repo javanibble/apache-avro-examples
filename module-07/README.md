@@ -2,6 +2,8 @@
 
 **Intermediate to Advanced · Open banking consent.** You will change a schema over several versions without breaking old data or old readers.
 
+Read the guide: [Schema Evolution in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-schema-evolution/)
+
 ## Table of Contents
 
 - [Module 7: Schema Evolution](#module-7-schema-evolution)

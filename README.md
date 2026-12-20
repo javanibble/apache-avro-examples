@@ -6,7 +6,7 @@
 [![Maven 3.9](https://img.shields.io/badge/Maven-3.9-C71A36)](https://maven.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-Learn Apache Avro by reading, running and changing real code. Avro is a data serialization system: data is described by a schema, written in a compact binary format, and read back with the same or a compatible schema. This repository is the code for the [Apache Avro Learning Guide](Apache%20Avro%20Learning%20Guide.md).
+Learn Apache Avro by reading, running and changing real code. Avro is a data serialization system: data is described by a schema, written in a compact binary format, and read back with the same or a compatible schema. This repository is the code for the [Apache Avro Guides](https://www.javanibble.com/apache-avro-guides/).
 
 Ten Maven modules and 55 sections take you from a first Avro schema to hardened, high-volume Java services. Every section has one Java class, one test class and one concept. Each module has its own small production domain from banking and identity, such as card payments, open banking consents and OAuth 2.0 token events. The modules share no code, so each one runs on its own.
 
@@ -49,24 +49,24 @@ Beginners start at Module 1, intermediate readers at Module 4 and advanced reade
 
 For each section:
 
-1. Read the guide, which explains the concept.
+1. Read the module's page in the [Apache Avro Guides](https://www.javanibble.com/apache-avro-guides/), which explains the concept.
 2. Read the Java class, then run its test class with `mvn test` or from your IDE.
 3. Change the schema or the code, predict what will happen, and read the output.
 
 ## Course Modules
 
-| Module | Level | Topics | Practised on | Sections |
-| --- | --- | --- | --- | --- |
-| [1. Foundations](module-01/) | Beginner | First schema, records, binary and JSON encoding, data files | Customer profile | 6 |
-| [2. Schema Types](module-02/) | Beginner | Primitives, records, enums, arrays, maps, unions, fixed, names | Bank account | 7 |
-| [3. Building and Validating](module-03/) | Beginner | `SchemaBuilder`, defaults, validating data and schemas, multi-file schemas | Card payment | 5 |
-| [4. Code Generation](module-04/) | Intermediate | Maven plugin, specific records, generator options, Avro IDL | Payment initiation | 4 |
-| [5. Reflection](module-05/) | Intermediate | Schemas from classes, annotations, custom encodings, choosing a data model | Audit event | 4 |
-| [6. Logical Types](module-06/) | Intermediate | Dates, money, timestamps, UUIDs, custom logical types | Account transaction | 6 |
-| [7. Schema Evolution](module-07/) | Intermediate to Advanced | Schema resolution, defaults, aliases, promotion, compatibility checks | Open banking consent | 7 |
-| [8. Container Files in Depth](module-08/) | Advanced | File anatomy, codecs, appending, splitting, recovery | Transaction ledger | 5 |
-| [9. Messaging and Kafka](module-09/) | Advanced | Fingerprints, single-object encoding, schema stores, Kafka, Schema Registry | Payment event | 5 |
-| [10. Security and Performance](module-10/) | Advanced | Trusted classes, decoding limits, masking, object reuse, sort order, regression tests | OAuth 2.0 token event | 6 |
+| Module | Level | Topics | Practised on | Sections | Guide |
+| --- | --- | --- | --- | --- | --- |
+| [1. Foundations](module-01/) | Beginner | First schema, records, binary and JSON encoding, data files | Customer profile | 6 | [Read](https://www.javanibble.com/apache-avro-guides/avro-getting-started/) |
+| [2. Schema Types](module-02/) | Beginner | Primitives, records, enums, arrays, maps, unions, fixed, names | Bank account | 7 | [Read](https://www.javanibble.com/apache-avro-guides/avro-schema-types/) |
+| [3. Building and Validating](module-03/) | Beginner | `SchemaBuilder`, defaults, validating data and schemas, multi-file schemas | Card payment | 5 | [Read](https://www.javanibble.com/apache-avro-guides/avro-building-validating/) |
+| [4. Code Generation](module-04/) | Intermediate | Maven plugin, specific records, generator options, Avro IDL | Payment initiation | 4 | [Read](https://www.javanibble.com/apache-avro-guides/avro-code-generation/) |
+| [5. Reflection](module-05/) | Intermediate | Schemas from classes, annotations, custom encodings, choosing a data model | Audit event | 4 | [Read](https://www.javanibble.com/apache-avro-guides/avro-reflection/) |
+| [6. Logical Types](module-06/) | Intermediate | Dates, money, timestamps, UUIDs, custom logical types | Account transaction | 6 | [Read](https://www.javanibble.com/apache-avro-guides/avro-logical-types/) |
+| [7. Schema Evolution](module-07/) | Intermediate to Advanced | Schema resolution, defaults, aliases, promotion, compatibility checks | Open banking consent | 7 | [Read](https://www.javanibble.com/apache-avro-guides/avro-schema-evolution/) |
+| [8. Container Files in Depth](module-08/) | Advanced | File anatomy, codecs, appending, splitting, recovery | Transaction ledger | 5 | [Read](https://www.javanibble.com/apache-avro-guides/avro-data-files/) |
+| [9. Messaging and Kafka](module-09/) | Advanced | Fingerprints, single-object encoding, schema stores, Kafka, Schema Registry | Payment event | 5 | [Read](https://www.javanibble.com/apache-avro-guides/avro-kafka/) |
+| [10. Security and Performance](module-10/) | Advanced | Trusted classes, decoding limits, masking, object reuse, sort order, regression tests | OAuth 2.0 token event | 6 | [Read](https://www.javanibble.com/apache-avro-guides/avro-security-and-performance/) |
 
 ## Project Layout
 
@@ -140,9 +140,10 @@ Run these commands from the repository root.
 | [IDL Language](https://avro.apache.org/docs/1.12.0/idl-language/) | 4 |
 | [Java API](https://avro.apache.org/docs/1.12.0/api/java/) | All |
 | [Avro 1.12.2 release notes](https://avro.apache.org/blog/2026/08/12/avro-1.12.2/) | 4, 10 |
+| [Apache Avro Guides](https://www.javanibble.com/apache-avro-guides/) | All |
 | [Avro 1.12.2 source code](https://github.com/apache/avro/tree/release-1.12.2/lang/java) | All |
 | [Confluent Avro serializer](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) | 9 |
-| [JUnit Learning Guide](https://www.javanibble.com/junit-guides/junit-learning-guide/) and [junit-examples](https://github.com/javanibble/junit-examples) | Structure and conventions |
+| [JUnit Guides](https://www.javanibble.com/junit-guides/) and [junit-examples](https://github.com/javanibble/junit-examples) | Structure and conventions |
 
 ## License
 

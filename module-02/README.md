@@ -2,6 +2,8 @@
 
 **Beginner · Bank account.** You will use every Avro type and learn which Java type each one becomes.
 
+Read the guide: [Schema Types in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-schema-types/)
+
 ## Table of Contents
 
 - [Module 2: Schema Types](#module-2-schema-types)

@@ -2,6 +2,8 @@
 
 **Advanced · Payment event.** You will send single Avro messages that readers can decode without receiving the whole schema.
 
+Read the guide: [Apache Avro Messaging With Kafka](https://www.javanibble.com/apache-avro-guides/avro-kafka/)
+
 ## Table of Contents
 
 - [Module 9: Messaging and Kafka](#module-9-messaging-and-kafka)

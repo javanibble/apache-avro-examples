@@ -2,6 +2,8 @@
 
 **Advanced · OAuth 2.0 token event.** You will harden an Avro service against hostile input, then make it fast and keep it stable.
 
+Read the guide: [Security and Performance in Apache Avro](https://www.javanibble.com/apache-avro-guides/avro-security-and-performance/)
+
 ## Table of Contents
 
 - [Module 10: Security and Performance](#module-10-security-and-performance)
